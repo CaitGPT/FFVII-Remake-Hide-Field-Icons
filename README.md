@@ -26,6 +26,8 @@ Changes count from the next start of the game.
 
 ## Install
 
+Video, 57 seconds: [how to install it](https://www.youtube.com/shorts/o9pyjT_M3lw).
+
 Needs [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v4.0.0), once for all Remake mods:
 
 1. Extract `UE4SS_v4.0.0.zip` into `End\Binaries\Win64` in the game folder.
