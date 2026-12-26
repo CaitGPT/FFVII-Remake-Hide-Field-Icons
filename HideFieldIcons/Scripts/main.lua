@@ -3,26 +3,28 @@
 -- The game marks ladders, crawl spaces and other field actions with particle effects that its own code spawns by name
 -- (the names are strings in ff7remake_.exe). Remake draws them with Unreal's ParticleSystemComponent (UE 4.18), where
 -- Rebirth uses Niagara. The mod keeps the components that draw one of these effects and hides them with SetHiddenInGame.
--- O on the keyboard, or Right on the D-pad, shows them and hides them again (settings.lua).
+-- O on the keyboard, or Right on the D-pad, shows them and hides them again (HideFieldIcons.ini).
 --
 -- Remake reads its input before Unreal does: PlayerController:IsInputKeyDown is false for every key. The game's own
 -- EndSystemAPI:IsInputKeyDown knows only controller buttons, and turns the keyboard's keys into them (the right arrow is
 -- D-pad Right). O is no controller button, so UE4SS reports it.
-local VERSION = "1.0.0"
+local HERE = debug.getinfo(1, "S").source:gsub("^@", ""):match("^(.*[\\/])") or ""
+local VERSION = "1.1.0"
 local ICONS = {
     FX_Menu_FieldActionMarker_01 = true, FX_Menu_FieldActionMarker_02 = true, FX_Menu_FieldActionMarker_03 = true,
     FX_Menu_FieldActionMarker_04 = true, FX_Menu_FieldActionRedXIII_01 = true, FX_Menu_FieldActionJuke_01 = true,
 }
 local DEBUG = false         -- true: log every icon, every press and a count now and then
 
-local settings = require("settings")
-local hidden = settings.StartHidden ~= false
+local function log(s) print("[HideFieldIcons] " .. s .. "\n") end
+local function debug(s) if DEBUG then log(s) end end
+log("start " .. VERSION)
+local settings = require("read_settings")(HERE, log)
+local hidden = settings.StartHidden
 local made, waiting, icons = {}, {}, {}     -- new components; those with no effect yet; the icons' components
 local seen, counts = {}, { made = 0, icons = 0, byGame = 0 }
 local frame = 0
 
-local function log(s) print("[HideFieldIcons] " .. s .. "\n") end
-local function debug(s) if DEBUG then log(s) end end
 local function valid(o) return o ~= nil and o:IsValid() end
 local function default(path) local o = StaticFindObject(path); if valid(o) then return o end end
 
@@ -109,11 +111,10 @@ local function everyFrame()
     if DEBUG and frame % 1800 == 0 then log(("status: %d effect components made, %d icons found, %d tracked, %d waiting, %d shown again by the game"):format(counts.made, counts.icons, #icons, #waiting, counts.byGame)) end
 end
 
-log("start " .. VERSION)
 statics, fieldApi = default("/Script/Engine.Default__GameplayStatics"), default("/Script/EndGame.Default__EndFieldAPI")
 battleApi, systemApi = default("/Script/EndGame.Default__EndBattleAPI"), default("/Script/EndGame.Default__EndSystemAPI")
 noName = FName("None")
-if systemApi and (settings.Button or "") ~= "" then button = { KeyName = FName(settings.Button) } end
+if systemApi and settings.Button ~= "" then button = { KeyName = FName(settings.Button) } end
 for name, o in pairs({ GameplayStatics = statics or false, EndFieldAPI = fieldApi or false, EndBattleAPI = battleApi or false, EndSystemAPI = systemApi or false }) do
     if not o then log(name .. " is missing: this game version may need an update of the mod") end
 end
@@ -130,10 +131,10 @@ NotifyOnNewObject("/Script/EndGame.EndFieldCommandMenu", function(w)
     if w:GetFName():ToString():find("^Default__") then return end
     commands = w
 end)
-if (settings.Key or "") ~= "" then
+if settings.Key ~= "" then
     local key = Key[settings.Key:upper()]
     if key then RegisterKeyBind(key, function() keyPressed = true end)      -- another thread: only leave a note for the next frame
-    else log("settings.lua: there is no key called " .. settings.Key) end
+    else log("HideFieldIcons.ini: there is no key called " .. settings.Key) end
 end
 local failed = 0
 local function guarded()

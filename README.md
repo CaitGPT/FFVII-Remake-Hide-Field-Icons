@@ -21,8 +21,12 @@ have not noticed you do not matter.
 
 ## Settings
 
-`HideFieldIcons\Scripts\settings.lua`, a text file: the keyboard key, the controller button, and whether the icons start hidden.
-Changes count from the next start of the game.
+`HideFieldIcons\Scripts\HideFieldIcons.ini`, a text file: the keyboard key, the controller button, and whether the icons start hidden.
+Changes count from the next start of the game. The mod makes the file at its first start, so an update never replaces it. If you
+used 1.0.0, the values in your `settings.lua` are taken over once. After that only the INI counts.
+
+With reLink for Remake, the mod also has a page under Options, Mods: whether the icons start hidden can be changed there, and
+the key and the button are shown.
 
 ## Install
 
@@ -60,6 +64,8 @@ jukebox in Chapter 3, both keys, the main menu, the Commands menu, idle guards a
 no other mod. Jump icons were seen on screen too, but not used. Not tested: the Steam version, INTERmission, a long session, and
 the icons for doors and Red XIII on screen.
 
-`python tests/mock_test.py` runs the script against a small stand-in for the game (needs lupa).
+Version 1.1.0 changed the settings only. It has been tested without the game, not in it.
+
+`python tests/mock_test.py` runs the script against a small stand-in for the game, and the settings with files on disk (needs lupa).
 
 MIT license. Not affiliated with Square Enix.

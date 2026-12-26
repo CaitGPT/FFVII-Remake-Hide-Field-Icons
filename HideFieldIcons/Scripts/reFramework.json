@@ -1,0 +1,33 @@
+{
+    "schemaVersion": 2,
+    "id": "caitgpt.hide-field-icons-remake",
+    "name": "Hide Field Icons",
+    "description": "Hides the icons at ladders, crawl spaces, jumps and jukeboxes.",
+    "author": "CaitGPT",
+    "config": {
+        "file": "HideFieldIcons.ini",
+        "section": "HideFieldIcons"
+    },
+    "settings": [
+        {
+            "id": "StartHidden",
+            "label": "Icons hidden at the start",
+            "help": "On: the icons are hidden each time the game starts. Off: they are shown until you press the key or button.",
+            "default": true
+        },
+        {
+            "id": "Key",
+            "label": "Key",
+            "help": "The keyboard key that shows and hides the icons.",
+            "default": "O",
+            "control": "text"
+        },
+        {
+            "id": "Button",
+            "label": "Controller button",
+            "help": "The controller button that shows and hides the icons.",
+            "default": "Gamepad_DPad_Right",
+            "control": "text"
+        }
+    ]
+}
