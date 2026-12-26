@@ -64,7 +64,8 @@ jukebox in Chapter 3, both keys, the main menu, the Commands menu, idle guards a
 no other mod. Jump icons were seen on screen too, but not used. Not tested: the Steam version, INTERmission, a long session, and
 the icons for doors and Red XIII on screen.
 
-Version 1.1.0 changed the settings only. It has been tested without the game, not in it.
+Version 1.1.0 changed the settings only. Tested in the game on 2026-12-26 (Epic Games Store): `settings.lua` values taken over,
+icons hidden and shown at the start, F6, O and D-pad Right, with reLink for Remake and five other mods, and a new install without reLink.
 
 `python tests/mock_test.py` runs the script against a small stand-in for the game, and the settings with files on disk (needs lupa).
 
