@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0, not released
+## 1.1.0, 2026-12-27
 
 - The settings are in `HideFieldIcons.ini`, which the mod makes at its first start. The values of a `settings.lua` from 1.0.0 are
   taken over once; that file stays, but is not used any more. Updating the mod no longer resets the settings.

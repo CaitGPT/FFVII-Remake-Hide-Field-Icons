@@ -25,7 +25,7 @@ have not noticed you do not matter.
 Changes count from the next start of the game. The mod makes the file at its first start, so an update never replaces it. If you
 used 1.0.0, the values in your `settings.lua` are taken over once. After that only the INI counts.
 
-With reLink for Remake, the mod also has a page under Options, Mods: whether the icons start hidden can be changed there, and
+With [reLink for Remake](https://github.com/CaitGPT/FFVII-Remake-reLink), the mod also has a page under Options, Mods: whether the icons start hidden can be changed there, and
 the key and the button are shown.
 
 ## Install
